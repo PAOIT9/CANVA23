@@ -8,15 +8,16 @@ const productos = [
   {nombre: "Zapato rojo", tipo: "zapato", color: "rojo", img: "./zapato-rojo.jpg"}
 ]
 
-const li = document.getElementsByName("lista-de-productos")
-const $i = document.querySelector('.input');
+const li = document.getElementById("lista-de-productos") //cambio por getElementeById ya que lista de productos es un id
+const $i = document.getElementById("entrada");//se cambia el queryselector por que ese llama una clase que no esta definida en el html llamada input 
+//se puede poner una clase en el html llamada input pero decidi utilizar el id por que es unico e irrepetible lo que dismiuye posibles errores si el codigo de html crece.
 
 for (let i = 0; i < productos.length; i++) {
   var d = document.createElement("div")
   d.classList.add("producto")
 
   var ti = document.createElement("p")
-  ti.classList.add("titulo")
+//  ti.classList.add("titulo")
   ti.textContent = productos[i].nombre
   
   var imagen = document.createElement("img");
@@ -28,7 +29,7 @@ for (let i = 0; i < productos.length; i++) {
   li.appendChild(d)
 }
 
-displayProductos(productos)
+//displayProductos(productos)
 const botonDeFiltro = document.querySelector("button");
 
 botonDeFiltro.onclick = function() {
